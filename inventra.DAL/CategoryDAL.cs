@@ -48,5 +48,13 @@ namespace inventra.DAL
             };
             return DbHelper.ExecuteNonQuery(sql, parameters);
         }
+
+        public DataRow GetCategoryById(int id)
+        {
+            string sql = "SELECT Id, Name, Description FROM dbo.Categories WHERE Id = @Id";
+            SqlParameter[] parameters = { new SqlParameter("@Id", id) };
+            DataTable dt = DbHelper.ExecuteQuery(sql, parameters);
+            return dt.Rows.Count > 0 ? dt.Rows[0] : null;
+        }
     }
 }

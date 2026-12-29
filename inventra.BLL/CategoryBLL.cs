@@ -39,5 +39,10 @@ namespace inventra.BLL
 
             _categoryDal.DeleteCategory(id);
         }
+
+        public DataRow GetCategoryById(int id)
+        {
+            return id > 0 ? _categoryDal.GetCategoryById(id) : null;
+        }
     }
 }

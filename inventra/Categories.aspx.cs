@@ -24,6 +24,11 @@ namespace inventra
 
             if (!IsPostBack)
             {
+                if (Session["FlashMessage"] != null)
+                {
+                    ShowMessage(Session["FlashMessage"].ToString(), "alert alert-success");
+                    Session.Remove("FlashMessage");
+                }
                 BindGrid();
             }
         }
@@ -34,74 +39,22 @@ namespace inventra
             gvCategories.DataBind();
         }
 
-        protected void btnSave_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                if (string.IsNullOrEmpty(hfCategoryId.Value))
-                {
-                    _categoryBll.AddCategory(txtName.Text, txtDescription.Text);
-                    ShowMessage("Category added successfully.", "alert alert-success");
-                }
-                else
-                {
-                    int id = Convert.ToInt32(hfCategoryId.Value);
-                    _categoryBll.UpdateCategory(id, txtName.Text, txtDescription.Text);
-                    ShowMessage("Category updated successfully.", "alert alert-success");
-                }
-
-                ResetForm();
-                BindGrid();
-            }
-            catch (Exception ex)
-            {
-                ShowMessage(ex.Message, "alert alert-danger");
-            }
-        }
-
-        protected void btnCancel_Click(object sender, EventArgs e)
-        {
-            ResetForm();
-        }
-
         protected void gvCategories_RowCommand(object sender, GridViewCommandEventArgs e)
         {
-            try
+            if (e.CommandName == "DeleteCat")
             {
-                if (e.CommandName == "EditCat")
-                {
-                    int rowIndex = Convert.ToInt32(e.CommandArgument);
-                    GridViewRow row = gvCategories.Rows[rowIndex];
-
-                    hfCategoryId.Value = gvCategories.DataKeys[rowIndex].Value.ToString();
-                    txtName.Text = Server.HtmlDecode(row.Cells[1].Text);
-                    txtDescription.Text = Server.HtmlDecode(row.Cells[2].Text).Trim();
-                    lblFormTitle.Text = "Edit Category";
-                    btnSave.Text = "Update";
-                    btnCancel.Visible = true;
-                }
-                else if (e.CommandName == "DeleteCat")
+                try
                 {
                     int id = Convert.ToInt32(e.CommandArgument);
                     _categoryBll.DeleteCategory(id);
                     ShowMessage("Category deleted.", "alert alert-success");
                     BindGrid();
                 }
+                catch (Exception ex)
+                {
+                    ShowMessage(ex.Message, "alert alert-danger");
+                }
             }
-            catch (Exception ex)
-            {
-                ShowMessage(ex.Message, "alert alert-danger");
-            }
-        }
-
-        private void ResetForm()
-        {
-            hfCategoryId.Value = string.Empty;
-            txtName.Text = string.Empty;
-            txtDescription.Text = string.Empty;
-            lblFormTitle.Text = "Add New Category";
-            btnSave.Text = "Save";
-            btnCancel.Visible = false;
         }
 
         private void ShowMessage(string message, string cssClass)

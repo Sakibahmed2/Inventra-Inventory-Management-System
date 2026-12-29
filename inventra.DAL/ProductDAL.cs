@@ -25,6 +25,16 @@ namespace inventra.DAL
             return DbHelper.ExecuteQuery(sql, parameters);
         }
 
+        public DataRow GetProductById(int id)
+        {
+            string sql = @"SELECT Id, SKU, Name, CategoryId, UnitPrice, Quantity, LowStockThreshold
+                   FROM dbo.Products
+                   WHERE Id = @Id AND IsActive = 1";
+            SqlParameter[] parameters = { new SqlParameter("@Id", id) };
+            DataTable dt = DbHelper.ExecuteQuery(sql, parameters);
+            return dt.Rows.Count > 0 ? dt.Rows[0] : null;
+        }
+
         public bool SkuExists(string sku, int? excludeId = null)
         {
             string sql = @"SELECT COUNT(*) FROM dbo.Products 
@@ -76,5 +86,7 @@ namespace inventra.DAL
             };
             return DbHelper.ExecuteNonQuery(sql, parameters);
         }
+
+
     }
 }

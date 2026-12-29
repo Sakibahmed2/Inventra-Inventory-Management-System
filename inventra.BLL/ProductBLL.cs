@@ -13,6 +13,11 @@ namespace inventra.BLL
             return _productDal.GetProducts(search, categoryId);
         }
 
+        public DataRow GetProductById(int id)
+        {
+            return id > 0 ? _productDal.GetProductById(id) : null;
+        }
+
         public void AddProduct(string sku, string name, int categoryId, decimal unitPrice, int quantity, int lowStockThreshold)
         {
             if (string.IsNullOrWhiteSpace(sku))
