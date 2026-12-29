@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="inventra.BLL/inventra.BLL.csproj" />
+  <Project Path="inventra.DAL/inventra.DAL.csproj" />
+  <Project Path="inventra/inventra.csproj" />
+</Solution>

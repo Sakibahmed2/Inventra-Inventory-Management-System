@@ -1,0 +1,19 @@
+## Visual Studio & .NET
+.vs/
+bin/
+obj/
+packages/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Publish Profiles (contains FTP passwords)
+**/Properties/PublishProfiles/*.pubxml.user
+
+## Local DB connection secrets
+inventra/connectionStrings.config
+
+## OS files
+Thumbs.db
+.DS_Store
