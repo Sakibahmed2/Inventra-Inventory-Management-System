@@ -27,6 +27,12 @@
                         <li class="nav-item" id="navCategories" runat="server">
                             <a class="nav-link" runat="server" href="~/Categories.aspx">Categories</a>
                         </li>
+                        <li class="nav-item">
+    <a class="nav-link" runat="server" href="~/StockEntry.aspx">Stock Entry</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" runat="server" href="~/StockHistory.aspx">Stock History</a>
+</li>
                     </ul>
                     <div class="d-flex align-items-center gap-3">
                         <asp:Label ID="lblUserBadge" runat="server" CssClass="text-light small"></asp:Label>

@@ -1,50 +1,41 @@
 ﻿using System;
-using System.Configuration;
 using System.Data;
-using System.Data.SqlClient;
 using System.Web.UI;
+using inventra.BLL;
 
 namespace inventra
 {
     public partial class _Default : Page
     {
+        private readonly StockBLL _stockBll = new StockBLL();
+
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["UserId"] == null)
+            {
+                Response.Redirect("~/Login.aspx");
+                return;
+            }
+
             if (!IsPostBack)
             {
-                CheckDatabaseConnection();
+                LoadDashboard();
             }
         }
 
-        private void CheckDatabaseConnection()
+        private void LoadDashboard()
         {
-            string connStr = ConfigurationManager.ConnectionStrings["InventraDb"].ConnectionString;
-
-            try
+            DataRow summary = _stockBll.GetDashboardSummary();
+            if (summary != null)
             {
-                using (SqlConnection conn = new SqlConnection(connStr))
-                using (SqlCommand cmd = new SqlCommand("dbo.sp_PingDatabase", conn))
-                {
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    conn.Open();
+                lblTotalProducts.Text = summary["TotalProducts"].ToString();
+                lblTotalUnits.Text = summary["TotalStockUnits"].ToString();
+                lblTotalValue.Text = Convert.ToDecimal(summary["TotalInventoryValue"]).ToString("N2");
+                lblLowStockCount.Text = summary["LowStockCount"].ToString();
+            }
 
-                    using (SqlDataReader reader = cmd.ExecuteReader())
-                    {
-                        if (reader.Read())
-                        {
-                            lblDbStatus.Text = "DB Connected — Setup Complete";
-                            lblDbStatus.CssClass = "badge bg-success fs-6 p-2";
-                            lblDbDetails.Text = $"Database: {reader["DatabaseName"]} | Categories: {reader["CategoryCount"]} | Products: {reader["ProductCount"]} | Server UTC: {reader["ServerTimeUtc"]}";
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                lblDbStatus.Text = "DB Connection Failed";
-                lblDbStatus.CssClass = "badge bg-danger fs-6 p-2";
-                lblDbDetails.Text = ex.Message;
-            }
+            gvLowStock.DataSource = _stockBll.GetLowStockProducts();
+            gvLowStock.DataBind();
         }
     }
 }
