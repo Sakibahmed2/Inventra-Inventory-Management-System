@@ -33,6 +33,15 @@ namespace inventra
         protected global::System.Web.UI.WebControls.Label lblTotalUnits;
 
         /// <summary>
+        /// lblTotalCategories control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblTotalCategories;
+
+        /// <summary>
         /// lblTotalValue control.
         /// </summary>
         /// <remarks>
@@ -49,6 +58,15 @@ namespace inventra
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblLowStockCount;
+
+        /// <summary>
+        /// gvRecentMovements control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.GridView gvRecentMovements;
 
         /// <summary>
         /// gvLowStock control.
