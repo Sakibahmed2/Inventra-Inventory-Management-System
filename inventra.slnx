@@ -2,7 +2,7 @@
   <Folder Name="/Solution Items/">
     <File Path=".gitignore" />
   </Folder>
-  <Project Path="inventra.BLL/inventra.BLL.csproj" />
-  <Project Path="inventra.DAL/inventra.DAL.csproj" />
-  <Project Path="inventra/inventra.csproj" />
+  <Project Path="inventra.BLL/inventra.BLL.csproj" Id="14a866d0-13d5-4cd9-9a81-a1530c568d26" />
+  <Project Path="inventra.DAL/inventra.DAL.csproj" Id="c3dce7ec-72c8-4d58-8bd1-23d7338c9d0f" />
+  <Project Path="inventra/inventra.csproj" Id="df9b14c4-34dc-46ed-b016-0e4966d8f2a8" />
 </Solution>
