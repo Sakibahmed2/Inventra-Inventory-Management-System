@@ -23,6 +23,7 @@ namespace inventra
             litAvatar.Text = fullName.Length > 0 ? fullName.Substring(0, 1).ToUpper() : "U";
 
             navCategories.Visible = string.Equals(role, "Admin", StringComparison.OrdinalIgnoreCase);
+            navUsers.Visible = string.Equals(role, "Admin", StringComparison.OrdinalIgnoreCase);
 
             HighlightActiveNav();
         }
@@ -36,6 +37,9 @@ namespace inventra
             else if (path.Contains("categor")) lnkCategories.Attributes["class"] += " active";
             else if (path.Contains("stockentry")) lnkStockEntry.Attributes["class"] += " active";
             else if (path.Contains("stockhistory")) lnkStockHistory.Attributes["class"] += " active";
+            else if (path.Contains("sale")) lnkSales.Attributes["class"] += " active";
+            else if (path.Contains("report")) lnkReports.Attributes["class"] += " active";
+            else if (path.Contains("user")) lnkUsers.Attributes["class"] += " active";
         }
 
         protected void btnLogout_Click(object sender, EventArgs e)

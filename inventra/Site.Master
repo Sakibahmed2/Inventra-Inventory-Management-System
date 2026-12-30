@@ -51,6 +51,18 @@
                     <a id="lnkStockHistory" runat="server" href="~/StockHistory.aspx" class="inv-nav-link">
                         <i class="bi bi-clock-history"></i><span>Stock History</span>
                     </a>
+                    <a id="lnkSales" runat="server" href="~/Sales.aspx" class="inv-nav-link">
+    <i class="bi bi-receipt"></i><span>Sales</span>
+</a>
+<a id="lnkReports" runat="server" href="~/Reports.aspx" class="inv-nav-link">
+    <i class="bi bi-graph-up-arrow"></i><span>Reports</span>
+</a>
+<div id="navUsers" runat="server">
+    <div class="inv-nav-label mt-2">Administration</div>
+    <a id="lnkUsers" runat="server" href="~/Users.aspx" class="inv-nav-link">
+        <i class="bi bi-people"></i><span>User Management</span>
+    </a>
+</div>
                 </nav>
 
                 <div class="inv-sidebar-footer">

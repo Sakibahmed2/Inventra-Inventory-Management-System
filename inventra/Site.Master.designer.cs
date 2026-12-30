@@ -78,6 +78,42 @@ namespace inventra
         protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkStockHistory;
 
         /// <summary>
+        /// lnkSales control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkSales;
+
+        /// <summary>
+        /// lnkReports control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkReports;
+
+        /// <summary>
+        /// navUsers control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl navUsers;
+
+        /// <summary>
+        /// lnkUsers control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkUsers;
+
+        /// <summary>
         /// btnLogout control.
         /// </summary>
         /// <remarks>
