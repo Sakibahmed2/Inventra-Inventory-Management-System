@@ -47,6 +47,7 @@ namespace inventra
 
         protected void btnFilter_Click(object sender, EventArgs e)
         {
+            gvHistory.PageIndex = 0;
             BindGrid();
         }
 
@@ -54,7 +55,16 @@ namespace inventra
         {
             ddlFilterProduct.SelectedIndex = 0;
             ddlFilterType.SelectedIndex = 0;
+            gvHistory.PageIndex = 0;
             BindGrid();
         }
+
+        protected void gvHistory_PageIndexChanging(object sender, GridViewPageEventArgs e)
+        {
+            gvHistory.PageIndex = e.NewPageIndex;
+            BindGrid();
+        }
+
+
     }
 }

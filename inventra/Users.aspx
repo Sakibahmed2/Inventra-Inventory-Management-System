@@ -13,7 +13,12 @@
     <div class="inv-card">
         <div class="table-responsive">
             <asp:GridView ID="gvUsers" runat="server" AutoGenerateColumns="false" DataKeyNames="Id"
-                CssClass="table inv-table align-middle" GridLines="None" OnRowCommand="gvUsers_RowCommand">
+    AllowPaging="true" PageSize="10"
+    CssClass="table inv-table align-middle" GridLines="None"
+    OnPageIndexChanging="gvUsers_PageIndexChanging"
+    OnRowCommand="gvUsers_RowCommand">
+    <PagerStyle CssClass="inv-pager" />
+    <PagerSettings Mode="NumericFirstLast" FirstPageText="&laquo;" LastPageText="&raquo;" PageButtonCount="5" />
                 <Columns>
                     <asp:BoundField DataField="Username" HeaderText="Username" />
                     <asp:BoundField DataField="FullName" HeaderText="Full Name" />

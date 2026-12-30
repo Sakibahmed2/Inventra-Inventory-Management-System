@@ -66,5 +66,11 @@ namespace inventra
             lblMessage.CssClass = css + " d-block py-2";
             lblMessage.Visible = true;
         }
+
+        protected void gvUsers_PageIndexChanging(object sender, GridViewPageEventArgs e)
+        {
+            gvUsers.PageIndex = e.NewPageIndex;
+            BindGrid();
+        }
     }
 }

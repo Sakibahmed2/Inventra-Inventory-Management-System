@@ -74,7 +74,11 @@
                 </div>
                 <div class="table-responsive">
                     <asp:GridView ID="gvValuation" runat="server" AutoGenerateColumns="false"
-                        CssClass="table inv-table align-middle" GridLines="None">
+    AllowPaging="true" PageSize="10"
+    CssClass="table inv-table align-middle" GridLines="None"
+    OnPageIndexChanging="gvValuation_PageIndexChanging">
+    <PagerStyle CssClass="inv-pager" />
+    <PagerSettings Mode="NumericFirstLast" FirstPageText="&laquo;" LastPageText="&raquo;" PageButtonCount="5" />
                         <Columns>
                             <asp:BoundField DataField="CategoryName" HeaderText="Category" />
                             <asp:BoundField DataField="ProductCount" HeaderText="Products" />

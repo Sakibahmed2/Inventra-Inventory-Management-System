@@ -30,7 +30,11 @@
     <div class="inv-card">
         <div class="table-responsive">
             <asp:GridView ID="gvHistory" runat="server" AutoGenerateColumns="false"
-                CssClass="table inv-table align-middle" GridLines="None">
+    AllowPaging="true" PageSize="10"
+    CssClass="table inv-table align-middle" GridLines="None"
+    OnPageIndexChanging="gvHistory_PageIndexChanging">
+    <PagerStyle CssClass="inv-pager" />
+    <PagerSettings Mode="NumericFirstLast" FirstPageText="&laquo;" LastPageText="&raquo;" PageButtonCount="5" />
                 <Columns>
                     <asp:BoundField DataField="CreatedAt" HeaderText="Date (UTC)" DataFormatString="{0:yyyy-MM-dd HH:mm}" />
                     <asp:BoundField DataField="SKU" HeaderText="SKU" />

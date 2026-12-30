@@ -954,3 +954,53 @@ body.inv-body {
         display: none;
     }
 }
+
+/* ===== Global GridView Pagination (Enterprise Indigo) ===== */
+.inv-pager {
+    background-color: #F8FAFC;
+    border-top: 1px solid var(--inv-border);
+}
+
+    .inv-pager > td {
+        padding: 0.75rem 1rem !important;
+        border: none !important;
+    }
+
+    .inv-pager table {
+        margin: 0 auto;
+        border-collapse: separate;
+        border-spacing: 6px 0;
+    }
+
+    .inv-pager td a,
+    .inv-pager td span {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 34px;
+        height: 34px;
+        padding: 0 0.65rem;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.15s ease;
+    }
+
+    .inv-pager td a {
+        background-color: #FFFFFF;
+        border: 1px solid var(--inv-border);
+        color: var(--inv-text);
+    }
+
+        .inv-pager td a:hover {
+            background-color: var(--inv-primary-soft);
+            border-color: var(--inv-primary);
+            color: var(--inv-primary);
+        }
+
+    .inv-pager td span {
+        background-color: var(--inv-primary);
+        border: 1px solid var(--inv-primary);
+        color: #FFFFFF;
+    }

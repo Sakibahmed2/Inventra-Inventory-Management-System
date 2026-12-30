@@ -32,7 +32,8 @@
         <div class="table-responsive">
             <asp:GridView ID="gvSales" runat="server" AutoGenerateColumns="false" AllowPaging="true" PageSize="10"
                 CssClass="table inv-table align-middle" GridLines="None" OnPageIndexChanging="gvSales_PageIndexChanging">
-                <PagerStyle CssClass="p-3 border-top bg-light" />
+               <PagerStyle CssClass="inv-pager" />
+<PagerSettings Mode="NumericFirstLast" FirstPageText="&laquo;" LastPageText="&raquo;" PageButtonCount="5" />
                 <Columns>
                     <asp:TemplateField HeaderText="Invoice">
                         <ItemTemplate><span class="fw-semibold text-primary"><%# Eval("InvoiceNo") %></span></ItemTemplate>

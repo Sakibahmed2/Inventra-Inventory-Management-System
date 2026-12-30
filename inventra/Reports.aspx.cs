@@ -70,5 +70,11 @@ namespace inventra
             Response.Write(sb.ToString());
             Response.End();
         }
+
+        protected void gvValuation_PageIndexChanging(object sender, System.Web.UI.WebControls.GridViewPageEventArgs e)
+        {
+            gvValuation.PageIndex = e.NewPageIndex;
+            LoadReports();
+        }
     }
 }

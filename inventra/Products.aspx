@@ -39,7 +39,8 @@
                 CssClass="table inv-table align-middle" GridLines="None"
                 OnPageIndexChanging="gvProducts_PageIndexChanging"
                 OnRowCommand="gvProducts_RowCommand">
-                <PagerStyle CssClass="p-3 border-top bg-light" />
+                <PagerStyle CssClass="inv-pager" />
+<PagerSettings Mode="NumericFirstLast" FirstPageText="&laquo;" LastPageText="&raquo;" PageButtonCount="5" />
                 <Columns>
                     <asp:BoundField DataField="SKU" HeaderText="SKU" />
                     <asp:BoundField DataField="Name" HeaderText="Product Name" />

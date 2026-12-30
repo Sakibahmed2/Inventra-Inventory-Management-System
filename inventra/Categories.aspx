@@ -13,8 +13,12 @@
     <div class="inv-card">
         <div class="table-responsive">
             <asp:GridView ID="gvCategories" runat="server" AutoGenerateColumns="false" DataKeyNames="Id"
-                CssClass="table inv-table align-middle" GridLines="None"
-                OnRowCommand="gvCategories_RowCommand">
+    AllowPaging="true" PageSize="10"
+    CssClass="table inv-table align-middle" GridLines="None"
+    OnPageIndexChanging="gvCategories_PageIndexChanging"
+    OnRowCommand="gvCategories_RowCommand">
+    <PagerStyle CssClass="inv-pager" />
+    <PagerSettings Mode="NumericFirstLast" FirstPageText="&laquo;" LastPageText="&raquo;" PageButtonCount="5" />
                 <Columns>
                     <asp:BoundField DataField="Id" HeaderText="ID" ItemStyle-Width="70px" />
                     <asp:TemplateField HeaderText="Category Name">
