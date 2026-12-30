@@ -46,6 +46,7 @@
     <Compile Include="DbHelper.cs" />
     <Compile Include="ProductDAL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SaleDAL.cs" />
     <Compile Include="StockDAL.cs" />
     <Compile Include="UserDAL.cs" />
   </ItemGroup>
